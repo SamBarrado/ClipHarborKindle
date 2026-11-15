@@ -5,16 +5,16 @@
 # Clip Harbor for Kindle — Exportador de subrayados de Kindle a Markdown para Notion
 ### Proyecto de QA / automatización | Python · JavaScript · Web · Markdown · Notion
 
-[![Deploy](https://img.shields.io/github/actions/workflow/status/melinDross/ClipHarborKindle/deploy-pages.yml?branch=main&label=deploy)](https://github.com/melinDross/ClipHarborKindle/actions/workflows/deploy-pages.yml)
-[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fmelindross.github.io%2FClipHarborKindle%2F&label=live%20demo)](https://melindross.github.io/ClipHarborKindle/)
-[![Last commit](https://img.shields.io/github/last-commit/melinDross/ClipHarborKindle)](https://github.com/melinDross/ClipHarborKindle/commits/main)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/SamBarrado/ClipHarborKindle/deploy-pages.yml?branch=main&label=deploy)](https://github.com/SamBarrado/ClipHarborKindle/actions/workflows/deploy-pages.yml)
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fsambarrado.github.io%2FClipHarborKindle%2F&label=live%20demo)](https://sambarrado.github.io/ClipHarborKindle/)
+[![Last commit](https://img.shields.io/github/last-commit/SamBarrado/ClipHarborKindle)](https://github.com/SamBarrado/ClipHarborKindle/commits/main)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
 ![La app en vivo — arrastras My Clippings.txt, recibes un Markdown por libro](docs/screenshots/app-results-light.png)
 
-Clip Harbor for Kindle convierte automáticamente los subrayados y notas que haces en un Kindle en archivos Markdown listos para importar a Notion. Nació como un script de línea de comandos en Python; hoy la versión activamente mantenida es una **web sin instalación**, pensada para cualquier persona, sin necesidad de tocar una terminal: **[melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/)**. Arrastra tu `My Clippings.txt` y descarga el `.zip` (o cada `.md` por separado) — todo se procesa en tu navegador, el fichero nunca se envía a ningún servidor.
+Clip Harbor for Kindle convierte automáticamente los subrayados y notas que haces en un Kindle en archivos Markdown listos para importar a Notion. Nació como un script de línea de comandos en Python; hoy la versión activamente mantenida es una **web sin instalación**, pensada para cualquier persona, sin necesidad de tocar una terminal: **[sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)**. Arrastra tu `My Clippings.txt` y descarga el `.zip` (o cada `.md` por separado) — todo se procesa en tu navegador, el fichero nunca se envía a ningún servidor.
 
-**Live:** [melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/)
+**Live:** [sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)
 
 Este README documenta el proyecto como un **caso de estudio de QA y automatización**: no solo qué se construyó, sino los bugs reales encontrados, la versión cancelada a mitad de desarrollo, y el razonamiento detrás de cada decisión de diseño — el mismo tipo de rastro que dejaría para un compañero que retomase este código en frío.
 
@@ -24,14 +24,14 @@ Este README documenta el proyecto como un **caso de estudio de QA y automatizaci
 
 No hace falta instalar nada — la herramienta es un sitio estático, así que la vía más rápida es usarla directamente:
 
-1. Abre **[melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/)**
+1. Abre **[sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)**
 2. Arrastra el `My Clippings.txt` de tu Kindle sobre la zona de drop (o haz clic para seleccionarlo)
 3. Descarga el `.zip` (todos los libros) o cada `.md` individualmente por libro
 
 Para ejecutarlo desde un clon local en su lugar:
 
 ```bash
-git clone https://github.com/melinDross/ClipHarborKindle.git
+git clone https://github.com/SamBarrado/ClipHarborKindle.git
 cd ClipHarborKindle
 open web/index.html   # o haz doble clic — sin servidor, sin build
 ```
@@ -173,7 +173,7 @@ Una auditoría multidisciplinar completa (seguridad, accesibilidad WCAG 2.2 AA, 
 |---|---|
 | ![Test con clippings.io — resultado plano sin estructura](docs/screenshots/clippings-io-comparison.png) | ![Output en Notion — Cómo ganar amigos e influir sobre las personas](docs/screenshots/notion-import-result.png) |
 
-Las cuatro capturas de arriba son de la app real en vivo y una generación real — ninguna es un mockup. Las de landing son de [melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/); el resultado importado en Notion ("Cómo ganar amigos e influir sobre las personas") es un libro real procesado con la herramienta.
+Las cuatro capturas de arriba son de la app real en vivo y una generación real — ninguna es un mockup. Las de landing son de [sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/); el resultado importado en Notion ("Cómo ganar amigos e influir sobre las personas") es un libro real procesado con la herramienta.
 
 ---
 
@@ -281,7 +281,7 @@ El CLI se ejecuta desde la raíz del repo (ej. `python3 cli/parse_kindle_notion_
 | v1.4 — Endurecimiento seguridad/a11y/rendimiento | Estable | CSP `frame-ancestors`, `<h1>` real, objetivos táctiles de 44px, JSZip pinneado con SRI y con carga diferida, `Referrer-Policy`, header responsive |
 | v1.5 — Identidad de marca + toggle de tema manual | **Actual** | Logo/favicon ("Beacon Mark"), toggle manual claro/oscuro con persistencia pre-pintado, `style.css` refactorizado a custom properties, README reescrito + `LICENSE`, capturas reales de la app |
 
-Detalle completo por release: [GitHub Releases](https://github.com/melinDross/ClipHarborKindle/releases).
+Detalle completo por release: [GitHub Releases](https://github.com/SamBarrado/ClipHarborKindle/releases).
 
 ---
 
@@ -300,7 +300,7 @@ Documentadas aquí porque *decidir no construir algo* es una decisión de produc
 **Versión web** — sin instalación, sin build:
 
 ```bash
-git clone https://github.com/melinDross/ClipHarborKindle.git
+git clone https://github.com/SamBarrado/ClipHarborKindle.git
 cd ClipHarborKindle
 open web/index.html   # o sirve web/ con cualquier servidor de ficheros estáticos
 ```
@@ -314,7 +314,7 @@ node --test web/*.test.js   # 59 tests, node:test built-in de Node — sin insta
 **Versión CLI** (Python 3.9+, sin dependencias que instalar):
 
 ```bash
-git clone https://github.com/melinDross/ClipHarborKindle.git
+git clone https://github.com/SamBarrado/ClipHarborKindle.git
 cd ClipHarborKindle
 # coloca el My Clippings.txt de tu Kindle en la raíz del repo, luego:
 python3 cli/parse_kindle_notion_v1_1e.py
@@ -336,8 +336,8 @@ Es un sitio estático sin backend ni variables de entorno — haz fork del repo 
 
 ## 🔗 Repositorio
 
-[github.com/melinDross/ClipHarborKindle](https://github.com/melinDross/ClipHarborKindle)
+[github.com/SamBarrado/ClipHarborKindle](https://github.com/SamBarrado/ClipHarborKindle)
 
 ---
 
-¿Encontraste un bug, tienes una idea, o solo quieres saludar? [Abre un issue](https://github.com/melinDross/ClipHarborKindle/issues) — leo todos. Si te ha gustado el proyecto y quieres apoyar que se siga manteniendo, [Ko-fi](https://ko-fi.com/melindross) se agradece mucho. ☕
+¿Encontraste un bug, tienes una idea, o solo quieres saludar? [Abre un issue](https://github.com/SamBarrado/ClipHarborKindle/issues) — leo todos. Si te ha gustado el proyecto y quieres apoyar que se siga manteniendo, [Ko-fi](https://ko-fi.com/melindross) se agradece mucho. ☕

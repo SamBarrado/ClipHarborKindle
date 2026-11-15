@@ -5,16 +5,16 @@
 # Clip Harbor for Kindle — Kindle Highlights → Notion Markdown Exporter
 ### QA / automation project | Python · JavaScript · Web · Markdown · Notion
 
-[![Deploy](https://img.shields.io/github/actions/workflow/status/melinDross/ClipHarborKindle/deploy-pages.yml?branch=main&label=deploy)](https://github.com/melinDross/ClipHarborKindle/actions/workflows/deploy-pages.yml)
-[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fmelindross.github.io%2FClipHarborKindle%2F&label=live%20demo)](https://melindross.github.io/ClipHarborKindle/)
-[![Last commit](https://img.shields.io/github/last-commit/melinDross/ClipHarborKindle)](https://github.com/melinDross/ClipHarborKindle/commits/main)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/SamBarrado/ClipHarborKindle/deploy-pages.yml?branch=main&label=deploy)](https://github.com/SamBarrado/ClipHarborKindle/actions/workflows/deploy-pages.yml)
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fsambarrado.github.io%2FClipHarborKindle%2F&label=live%20demo)](https://sambarrado.github.io/ClipHarborKindle/)
+[![Last commit](https://img.shields.io/github/last-commit/SamBarrado/ClipHarborKindle)](https://github.com/SamBarrado/ClipHarborKindle/commits/main)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
 ![The live app — drag in My Clippings.txt, get one Markdown file per book back](docs/screenshots/app-results-light.png)
 
-Clip Harbor for Kindle automatically converts the highlights and notes you make on a Kindle into Markdown files ready to import into Notion. It started as a Python command-line script; today the actively maintained version is an **install-free web app**, built for anyone — no terminal required: **[melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/)**. Drag in your `My Clippings.txt` and download the `.zip` (or each `.md` individually) — everything runs in your browser, the file is never sent to any server.
+Clip Harbor for Kindle automatically converts the highlights and notes you make on a Kindle into Markdown files ready to import into Notion. It started as a Python command-line script; today the actively maintained version is an **install-free web app**, built for anyone — no terminal required: **[sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)**. Drag in your `My Clippings.txt` and download the `.zip` (or each `.md` individually) — everything runs in your browser, the file is never sent to any server.
 
-**Live:** [melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/)
+**Live:** [sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)
 
 This README documents the project as a **QA and automation case study**: not just what was built, but the actual bugs found, the version cancelled mid-development, and the reasoning behind each design decision — the same kind of trail I'd leave for a teammate picking up this code cold.
 
@@ -24,14 +24,14 @@ This README documents the project as a **QA and automation case study**: not jus
 
 No install needed — the tool is a static site, so the fastest path is just using it:
 
-1. Open **[melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/)**
+1. Open **[sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)**
 2. Drag your Kindle's `My Clippings.txt` onto the drop zone (or click to browse)
 3. Download the `.zip` (all books) or individual `.md` files per book
 
 To run it from a local clone instead:
 
 ```bash
-git clone https://github.com/melinDross/ClipHarborKindle.git
+git clone https://github.com/SamBarrado/ClipHarborKindle.git
 cd ClipHarborKindle
 open web/index.html   # or just double-click it — no server, no build step
 ```
@@ -173,7 +173,7 @@ A full multi-discipline audit (security, WCAG 2.2 AA accessibility, SEO/GEO, per
 |---|---|
 | ![clippings.io test — flat output with no structure](docs/screenshots/clippings-io-comparison.png) | ![Notion import — How to Win Friends and Influence People](docs/screenshots/notion-import-result.png) |
 
-All four screenshots above are the real, live app and a real generation — none are mockups. The landing shots are from [melindross.github.io/ClipHarborKindle](https://melindross.github.io/ClipHarborKindle/); the Notion import result ("Cómo ganar amigos e influir sobre las personas" / *How to Win Friends and Influence People*) is a real book processed through the tool.
+All four screenshots above are the real, live app and a real generation — none are mockups. The landing shots are from [sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/); the Notion import result ("Cómo ganar amigos e influir sobre las personas" / *How to Win Friends and Influence People*) is a real book processed through the tool.
 
 ---
 
@@ -281,7 +281,7 @@ The CLI runs from the repo root (e.g. `python3 cli/parse_kindle_notion_v1_1e.py`
 | v1.4 — Security/a11y/performance hardening | Stable | `frame-ancestors` CSP, real `<h1>`, 44px touch targets, SRI-pinned + lazy-loaded JSZip, `Referrer-Policy`, responsive header |
 | v1.5 — Brand identity + manual theme toggle | **Current** | Logo/favicon ("Beacon Mark"), manual light/dark toggle with pre-paint persistence, `style.css` refactored to CSS custom properties, README rewrite + `LICENSE`, real app screenshots |
 
-Full detail per release: [GitHub Releases](https://github.com/melinDross/ClipHarborKindle/releases).
+Full detail per release: [GitHub Releases](https://github.com/SamBarrado/ClipHarborKindle/releases).
 
 ---
 
@@ -300,7 +300,7 @@ Kept here because *deciding not to build something* is as much a product decisio
 **Web version** — no install, no build:
 
 ```bash
-git clone https://github.com/melinDross/ClipHarborKindle.git
+git clone https://github.com/SamBarrado/ClipHarborKindle.git
 cd ClipHarborKindle
 open web/index.html   # or serve web/ with any static file server
 ```
@@ -314,7 +314,7 @@ node --test web/*.test.js   # 59 tests, node:test built into Node — no install
 **CLI version** (Python 3.9+, no dependencies to install):
 
 ```bash
-git clone https://github.com/melinDross/ClipHarborKindle.git
+git clone https://github.com/SamBarrado/ClipHarborKindle.git
 cd ClipHarborKindle
 # place your Kindle's My Clippings.txt in the repo root, then:
 python3 cli/parse_kindle_notion_v1_1e.py
@@ -336,8 +336,8 @@ It's a static site with no backend and no environment variables — fork the rep
 
 ## 🔗 Repository
 
-[github.com/melinDross/ClipHarborKindle](https://github.com/melinDross/ClipHarborKindle)
+[github.com/SamBarrado/ClipHarborKindle](https://github.com/SamBarrado/ClipHarborKindle)
 
 ---
 
-Found a bug, have an idea, or just want to say hi? [Open an issue](https://github.com/melinDross/ClipHarborKindle/issues) — I read every one. If you liked the project and want to support keeping it maintained, [Ko-fi](https://ko-fi.com/melindross) is very appreciated. ☕
+Found a bug, have an idea, or just want to say hi? [Open an issue](https://github.com/SamBarrado/ClipHarborKindle/issues) — I read every one. If you liked the project and want to support keeping it maintained, [Ko-fi](https://ko-fi.com/melindross) is very appreciated. ☕

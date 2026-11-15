@@ -6,7 +6,7 @@
 > Quick Wins #1, #2, #8) remains open.
 
 Scope: `web/` (the live, actively maintained product at
-https://melindross.github.io/ClipHarborKindle/), deployed via
+https://sambarrado.github.io/ClipHarborKindle/), deployed via
 `.github/workflows/deploy-pages.yml` on every push to `main` touching `web/`.
 `cli/` is frozen and out of scope for parsing-logic findings
 (covered only where it affects the repo as a whole, e.g. secrets).
@@ -91,7 +91,7 @@ follow-up pass since the whole surface area is ~700 lines of code.
 
 - **Location:** `web/index.html:1-9` (`<head>`)
 - **Type:** GEO/SEO
-- **What to change:** Add `<meta name="description" content="...">` (bilingual context: pick the ES description since `<html lang="es">` is the default), `<meta property="og:title">`, `og:description`, `og:image`, `og:url`, and `<link rel="canonical" href="https://melindross.github.io/ClipHarborKindle/">`. Content should state plainly and self-containedly what the tool does — e.g. "Convierte los subrayados y notas de tu Kindle (My Clippings.txt) en ficheros Markdown listos para Notion, 100% en tu navegador, sin subir el fichero a ningún servidor" — reusing the README's own framing (README.md:8).
+- **What to change:** Add `<meta name="description" content="...">` (bilingual context: pick the ES description since `<html lang="es">` is the default), `<meta property="og:title">`, `og:description`, `og:image`, `og:url`, and `<link rel="canonical" href="https://sambarrado.github.io/ClipHarborKindle/">`. Content should state plainly and self-containedly what the tool does — e.g. "Convierte los subrayados y notas de tu Kindle (My Clippings.txt) en ficheros Markdown listos para Notion, 100% en tu navegador, sin subir el fichero a ningún servidor" — reusing the README's own framing (README.md:8).
 - **Why it matters:** currently a Google/Bing snippet or a link shared on Slack/Twitter/WhatsApp renders with no description and no preview image — for a tool whose entire pitch is "your data never leaves the browser," that trust signal isn't even visible before the click. This also directly hurts GEO: an LLM asked "how do I convert Kindle highlights to Notion" has no self-contained text on the page to cite.
 - **Effort:** Low (<30min)
 - **Quick win:** Yes
@@ -100,7 +100,7 @@ follow-up pass since the whole surface area is ~700 lines of code.
 
 - **Location:** `web/` root (none present; confirmed via `find` across the whole repo)
 - **Type:** GEO/SEO
-- **What to change:** Add `web/robots.txt` (`User-agent: *\nAllow: /\nSitemap: https://melindross.github.io/ClipHarborKindle/sitemap.xml`), a minimal `sitemap.xml` with the single URL, and optionally `llms.txt` summarizing the tool for LLM crawlers (given the product's own pitch is privacy/no-server-processing, this is a natural fit for a short llms.txt).
+- **What to change:** Add `web/robots.txt` (`User-agent: *\nAllow: /\nSitemap: https://sambarrado.github.io/ClipHarborKindle/sitemap.xml`), a minimal `sitemap.xml` with the single URL, and optionally `llms.txt` summarizing the tool for LLM crawlers (given the product's own pitch is privacy/no-server-processing, this is a natural fit for a short llms.txt).
 - **Why it matters:** these are the deploy that GitHub Pages doesn't generate for you; without them, crawlers have no explicit signal the single page is intentionally the entire site, and there's no discovery path for a sitemap-respecting crawler.
 - **Effort:** Low (<30min)
 - **Quick win:** Yes
