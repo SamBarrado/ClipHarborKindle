@@ -255,7 +255,7 @@ ClipHarborKindle/
 │   └── vendor/jszip.min.js                # Única dependencia, vendorizada + pinneada con SRI (solo para el .zip)
 ├── docs/
 │   ├── screenshots/                       # Imágenes usadas en este README
-│   ├── audit-clipharbor4kindle-*.md       # Informe completo de la auditoría multidisciplinar
+│   └── audit-clipharbor4kindle-*.md       # Informe completo de la auditoría multidisciplinar
 ├── README.md / README.es.md
 ├── LICENSE
 ├── Books/                                 # Output: un .md por libro

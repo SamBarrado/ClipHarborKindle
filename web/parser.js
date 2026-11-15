@@ -15,7 +15,7 @@ const DASH = '[-–—]';
 /**
  * Ports parse_pos() from cli/parse_kindle_notion_v1_1e.py.
  * Note the character class is `[-–—]` (literal hyphen, en-dash, em-dash) —
- * NOT `[\\-–—]`, which was the bug documented in the project notes: a leading
+ * NOT `[\\-–—]`, which was the bug documented during the port: a leading
  * backslash there turns it into a Unicode range between `\` and `–`,
  * silently failing to match a plain ASCII hyphen.
  */
@@ -55,8 +55,7 @@ export function extractKind(meta) {
 }
 
 /**
- * New in the web port (not present in v1_1e — see the project notes "Gobernanza del
- * parsing" and the design spec's correction note). v1_1e's output language
+ * New in the web port (not present in v1_1e). v1_1e's output language
  * was a static config default, not real detection; this classifies a single
  * entry's metadata line as Spanish or English based on the same keywords
  * extractKind/parseAddedCompact already rely on. Returns null when no
@@ -251,7 +250,7 @@ export function pairNotes(items) {
 }
 
 /**
- * New in the web port (see the project notes "Gobernanza del parsing"). Replaces
+ * New in the web port (web/parser.js is the source of truth for parsing). Replaces
  * v1_1e's static PER_BOOK_LANG/OUTPUT_LANG_DEFAULT config with a real
  * majority vote over each entry's detected language. Ties and "no signal at
  * all" both fall back to 'en', matching v1_1e's OUTPUT_LANG_DEFAULT.
