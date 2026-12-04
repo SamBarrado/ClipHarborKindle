@@ -10,7 +10,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/SamBarrado/ClipHarborKindle)](https://github.com/SamBarrado/ClipHarborKindle/commits/main)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
-![The live app — drag in My Clippings.txt, get one Markdown file per book back](docs/screenshots/app-results-light.png)
+<p align="center"><img src="docs/screenshots/app-results-light.png" width="420" alt="The live app — drag in My Clippings.txt, get one Markdown file per book back"></p>
 
 Clip Harbor for Kindle automatically converts the highlights and notes you make on a Kindle into Markdown files ready to import into Notion. It started as a Python command-line script; today the actively maintained version is an **install-free web app**, built for anyone — no terminal required: **[sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)**. Drag in your `My Clippings.txt` and download the `.zip` (or each `.md` individually) — everything runs in your browser, the file is never sent to any server.
 
@@ -161,6 +161,10 @@ With that decided, the first round of web work was a functional MVP (drag&drop �
 
 A full multi-discipline audit (security, WCAG 2.2 AA accessibility, SEO/GEO, performance, mobile) surfaced ten findings, of which the highest-value quick wins shipped immediately: a `frame-ancestors 'none'` CSP directive, a real `<h1>` (the page previously had no heading above `<h2>`, breaking the heading hierarchy), 44×44px minimum touch targets on the language-switch and per-book download buttons, an SRI-pinned hash on the vendored JSZip, lazy-loading JSZip only when "download all" is actually clicked (single-book downloads never needed it, so every visit was paying its parse cost for nothing), a `Referrer-Policy` header, and a responsive header that wraps instead of squeezing on narrow viewports.
 
+### Phase 7 — Visual revamp ("Faro")
+
+The app worked well but looked like a default page. Before touching code I built an interactive mock-up with three palettes, two headers, two drop zones and two book-list layouts, all combinable and viewable at desktop/tablet/mobile widths, on top of the real `style.css`. The chosen combination: a navy/amber palette pulled from the logo, a centered brand header, a drop zone as an upload card, and book cards with a typographic cover and stat chips. Two engineering side effects: `style.css` now declares theme variables once per theme instead of triplicating them, and each book row became structured markup (cover, title, author, language warning, chips) instead of a single text string — with a new `bookStats` UI string covered by a test.
+
 ---
 
 ## 📸 Screenshots
@@ -169,11 +173,15 @@ A full multi-discipline audit (security, WCAG 2.2 AA accessibility, SEO/GEO, per
 |---|---|
 | ![Landing screen, light mode](docs/screenshots/app-landing-light.png) | ![Landing screen, dark mode, following prefers-color-scheme](docs/screenshots/app-landing-dark.png) |
 
-| clippings.io comparison | Real Notion import result |
+| Results (8 sample books) | clippings.io comparison |
 |---|---|
-| ![clippings.io test — flat output with no structure](docs/screenshots/clippings-io-comparison.png) | ![Notion import — How to Win Friends and Influence People](docs/screenshots/notion-import-result.png) |
+| <img src="docs/screenshots/app-results-light.png" alt="Results screen with book cards"> | ![clippings.io test — flat output with no structure](docs/screenshots/clippings-io-comparison.png) |
 
-All four screenshots above are the real, live app and a real generation — none are mockups. The landing shots are from [sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/); the Notion import result ("Cómo ganar amigos e influir sobre las personas" / *How to Win Friends and Influence People*) is a real book processed through the tool.
+| Real Notion import result |
+|---|
+| ![Notion import — How to Win Friends and Influence People](docs/screenshots/notion-import-result.png) |
+
+The app screenshots (v1.6) are real captures of the app running, using a synthetic `My Clippings.txt` of 8 books — not the author's personal highlights. The Notion import result ("Cómo ganar amigos e influir sobre las personas" / *How to Win Friends and Influence People*) is a real book processed through the tool.
 
 ---
 

@@ -10,7 +10,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/SamBarrado/ClipHarborKindle)](https://github.com/SamBarrado/ClipHarborKindle/commits/main)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
-![La app en vivo — arrastras My Clippings.txt, recibes un Markdown por libro](docs/screenshots/app-results-light.png)
+<p align="center"><img src="docs/screenshots/app-results-light.png" width="420" alt="La app en vivo — arrastras My Clippings.txt, recibes un Markdown por libro"></p>
 
 Clip Harbor for Kindle convierte automáticamente los subrayados y notas que haces en un Kindle en archivos Markdown listos para importar a Notion. Nació como un script de línea de comandos en Python; hoy la versión activamente mantenida es una **web sin instalación**, pensada para cualquier persona, sin necesidad de tocar una terminal: **[sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/)**. Arrastra tu `My Clippings.txt` y descarga el `.zip` (o cada `.md` por separado) — todo se procesa en tu navegador, el fichero nunca se envía a ningún servidor.
 
@@ -161,6 +161,10 @@ Con esa decisión tomada, la primera ronda de trabajo sobre la web fue un MVP fu
 
 Una auditoría multidisciplinar completa (seguridad, accesibilidad WCAG 2.2 AA, SEO/GEO, rendimiento, mobile) sacó a la luz diez hallazgos, de los cuales los quick wins de mayor valor se implementaron de inmediato: directiva CSP `frame-ancestors 'none'`, un `<h1>` real (la página no tenía ningún heading por encima del `<h2>`, rompiendo la jerarquía), objetivos táctiles mínimos de 44×44px en el selector de idioma y los botones de descarga por libro, hash SRI pinneado en el JSZip vendorizado, carga diferida de JSZip solo cuando se pulsa "descargar todo" (la descarga individual por libro nunca lo necesitó, así que cada visita pagaba ese coste de parseo sin motivo), cabecera `Referrer-Policy`, y un header responsive que hace wrap en vez de comprimirse en viewports estrechos.
 
+### Fase 7 — Revamp visual ("Faro")
+
+La app funcionaba bien pero parecía una página por defecto. Antes de tocar código monté una maqueta interactiva con tres paletas, dos cabeceras, dos zonas de arrastre y dos maquetaciones de la lista de libros, combinables y visibles a ancho de escritorio/tablet/móvil, sobre el `style.css` real. La combinación elegida: paleta marino/ámbar sacada del logo, cabecera con la marca centrada, zona de arrastre como tarjeta de subida y libros en tarjetas con portada tipográfica y chips de estadísticas. Dos efectos de ingeniería: `style.css` declara ahora las variables de tema una vez por tema en vez de triplicarlas, y cada fila de libro pasó a ser marcado estructurado (portada, título, autor, aviso de idioma, chips) en vez de un único texto — con una nueva cadena `bookStats` cubierta por un test.
+
 ---
 
 ## 📸 Capturas
@@ -169,11 +173,15 @@ Una auditoría multidisciplinar completa (seguridad, accesibilidad WCAG 2.2 AA, 
 |---|---|
 | ![Pantalla de inicio, modo claro](docs/screenshots/app-landing-light.png) | ![Pantalla de inicio, modo oscuro, según prefers-color-scheme](docs/screenshots/app-landing-dark.png) |
 
-| Comparativa con clippings.io | Resultado real importado en Notion |
+| Resultados (8 libros de muestra) | Comparativa con clippings.io |
 |---|---|
-| ![Test con clippings.io — resultado plano sin estructura](docs/screenshots/clippings-io-comparison.png) | ![Output en Notion — Cómo ganar amigos e influir sobre las personas](docs/screenshots/notion-import-result.png) |
+| <img src="docs/screenshots/app-results-light.png" alt="Pantalla de resultados con tarjetas de libro"> | ![Test con clippings.io — resultado plano sin estructura](docs/screenshots/clippings-io-comparison.png) |
 
-Las cuatro capturas de arriba son de la app real en vivo y una generación real — ninguna es un mockup. Las de landing son de [sambarrado.github.io/ClipHarborKindle](https://sambarrado.github.io/ClipHarborKindle/); el resultado importado en Notion ("Cómo ganar amigos e influir sobre las personas") es un libro real procesado con la herramienta.
+| Resultado real importado en Notion |
+|---|
+| ![Output en Notion — Cómo ganar amigos e influir sobre las personas](docs/screenshots/notion-import-result.png) |
+
+Las capturas de la app (v1.6) son capturas reales de la app funcionando, con un `My Clippings.txt` sintético de 8 libros — no los subrayados personales del autor. El resultado importado en Notion ("Cómo ganar amigos e influir sobre las personas") es un libro real procesado con la herramienta.
 
 ---
 
