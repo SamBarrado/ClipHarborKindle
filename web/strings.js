@@ -7,7 +7,7 @@
  */
 export const STRINGS = {
   es: {
-    dropZone: '⬆️ Arrastra aquí tu "My Clippings.txt"<br>o haz clic para seleccionar',
+    dropZone: 'Arrastra aquí tu "My Clippings.txt"<br>o haz clic para seleccionar',
     noHighlights: 'No se ha podido leer ningún highlight de este fichero. ¿Es el "My Clippings.txt" correcto?',
     processError: 'No se ha podido procesar el fichero. ¿Es el "My Clippings.txt" correcto?',
     readError: 'No se ha podido leer el fichero seleccionado.',
@@ -15,6 +15,11 @@ export const STRINGS = {
     bookCount: (n) => `${n} libro(s) detectado(s)`,
     bookListItem: (book) =>
       `${book.title}${book.author ? ' — ' + book.author : ''} — ${book.stats.highlights} subrayados, ${book.stats.notes} notas, ${book.stats.bookmarks} marcadores`,
+    bookStats: (book) => [
+      `${book.stats.highlights} subrayados`,
+      `${book.stats.notes} notas`,
+      `${book.stats.bookmarks} marcadores`,
+    ],
     downloadLabel: '⬇️ Descargar todo (.zip)',
     generatingLabel: 'Generando…',
     processingLabel: 'Procesando fichero…',
@@ -25,7 +30,7 @@ export const STRINGS = {
     switchToLightAriaLabel: 'Cambiar a modo claro',
   },
   en: {
-    dropZone: '⬆️ Drag your "My Clippings.txt" here<br>or click to browse',
+    dropZone: 'Drag your "My Clippings.txt" here<br>or click to browse',
     noHighlights: 'Couldn\'t read any highlights from this file. Is this the right "My Clippings.txt"?',
     processError: 'Couldn\'t process this file. Is this the right "My Clippings.txt"?',
     readError: 'Couldn\'t read the selected file.',
@@ -33,6 +38,11 @@ export const STRINGS = {
     bookCount: (n) => `${n} book(s) detected`,
     bookListItem: (book) =>
       `${book.title}${book.author ? ' — ' + book.author : ''} — ${book.stats.highlights} highlights, ${book.stats.notes} notes, ${book.stats.bookmarks} bookmarks`,
+    bookStats: (book) => [
+      `${book.stats.highlights} highlights`,
+      `${book.stats.notes} notes`,
+      `${book.stats.bookmarks} bookmarks`,
+    ],
     downloadLabel: '⬇️ Download all (.zip)',
     generatingLabel: 'Generating…',
     processingLabel: 'Processing file…',

@@ -41,7 +41,8 @@
 
   <main>
     <div id="drop-zone" class="drop-zone" role="button" tabindex="0">
-      ⬆️ Arrastra aquí tu "My Clippings.txt"<br>o haz clic para seleccionar
+      <span class="dz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></span>
+      <span id="drop-zone-text" class="dz-text"></span>
     </div>
     <input type="file" id="file-input" accept=".txt" hidden>
 
@@ -56,7 +57,7 @@
   </main>
 
   <footer class="site-footer">
-    <a href="https://github.com/SamBarrado/ClipHarborKindle/releases" target="_blank" rel="noopener noreferrer">v1.5</a>
+    <a href="https://github.com/SamBarrado/ClipHarborKindle/releases" target="_blank" rel="noopener noreferrer">v1.6</a>
   </footer>
 
   <script type="module" src="app.js"></script>

@@ -2,6 +2,7 @@ import { exportBooks } from './parser.js';
 import { STRINGS, detectInitialLang } from './strings.js';
 
 const dropZone = document.getElementById('drop-zone');
+const dropZoneText = document.getElementById('drop-zone-text');
 const fileInput = document.getElementById('file-input');
 const errorMessage = document.getElementById('error-message');
 const processingMessage = document.getElementById('processing-message');
@@ -88,11 +89,11 @@ function showError(key) {
 // sink. The only "markup" the copy needs is a line break between the two
 // sentences, which we insert as a real <br> element instead of parsing HTML.
 function setDropZoneText(copy) {
-  dropZone.textContent = '';
+  dropZoneText.textContent = '';
   const lines = copy.split('<br>');
   lines.forEach((line, index) => {
-    if (index > 0) dropZone.appendChild(document.createElement('br'));
-    dropZone.appendChild(document.createTextNode(line));
+    if (index > 0) dropZoneText.appendChild(document.createElement('br'));
+    dropZoneText.appendChild(document.createTextNode(line));
   });
 }
 
@@ -112,12 +113,45 @@ function renderBooks(books) {
     const li = document.createElement('li');
     li.className = 'book-row';
 
-    const textSpan = document.createElement('span');
-    textSpan.textContent = t('bookListItem')(book);
-    if (!book.langDetected) {
-      textSpan.textContent += ` ${t('langWarning')}`;
+    const struct = document.createElement('div');
+    struct.className = 'book-struct';
+
+    const cover = document.createElement('span');
+    cover.className = 'bk-cover';
+    cover.setAttribute('aria-hidden', 'true');
+    cover.textContent = (book.title.trim()[0] || '?').toUpperCase();
+    struct.appendChild(cover);
+
+    const main = document.createElement('span');
+    main.className = 'bk-main';
+    const title = document.createElement('strong');
+    title.className = 'bk-title';
+    title.textContent = book.title;
+    main.appendChild(title);
+    if (book.author) {
+      const author = document.createElement('span');
+      author.className = 'bk-author';
+      author.textContent = book.author;
+      main.appendChild(author);
     }
-    li.appendChild(textSpan);
+    if (!book.langDetected) {
+      const warn = document.createElement('span');
+      warn.className = 'bk-warn';
+      warn.textContent = t('langWarning');
+      main.appendChild(warn);
+    }
+    struct.appendChild(main);
+
+    const stats = document.createElement('span');
+    stats.className = 'bk-stats';
+    for (const text of t('bookStats')(book)) {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = text;
+      stats.appendChild(chip);
+    }
+    struct.appendChild(stats);
+    li.appendChild(struct);
 
     const downloadOneButton = document.createElement('button');
     downloadOneButton.type = 'button';

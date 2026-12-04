@@ -37,3 +37,9 @@ test('bookListItem omits the author dash when there is no author', () => {
   const book = { title: 'Untitled Collection', author: '', stats: { highlights: 1, notes: 0, bookmarks: 0 } };
   assert.equal(STRINGS.es.bookListItem(book), 'Untitled Collection — 1 subrayados, 0 notas, 0 marcadores');
 });
+
+test('bookStats returns one chip label per stat in each language', () => {
+  const book = { title: 'Dune', author: 'Frank Herbert', stats: { highlights: 9, notes: 1, bookmarks: 0 } };
+  assert.deepEqual(STRINGS.es.bookStats(book), ['9 subrayados', '1 notas', '0 marcadores']);
+  assert.deepEqual(STRINGS.en.bookStats(book), ['9 highlights', '1 notes', '0 bookmarks']);
+});

@@ -1,24 +1,95 @@
-:root {
-  --bg: #ffffff;
-  --fg: #222222;
+/*
+ * Theme variables are declared once per theme. Light is the default; dark
+ * applies via prefers-color-scheme unless the user forced light, or via an
+ * explicit .theme-dark class set by the theme toggle (theme-init.js applies
+ * the saved choice before first paint).
+ */
+:root,
+:root.theme-light {
+  --bg: #f3f6fa;
+  --fg: #14213d;
   --brand: #14213d;
-  --border-muted: #eeeeee;
+  --muted: #5b6b86;
+  --surface: #ffffff;
+  --accent: #14213d;
+  --on-accent: #ffffff;
+  --border-muted: #d9e1ec;
   --lang-btn-bg: #ffffff;
-  --lang-btn-border: #cccccc;
-  --lang-btn-active-bg: #eeeeff;
-  --lang-btn-active-border: #8888aa;
-  --drop-border: #888888;
-  --drop-dragover-border: #44aa44;
-  --drop-dragover-bg: #f3fff3;
+  --lang-btn-border: #c3cfdf;
+  --lang-btn-active-bg: #fff1cc;
+  --lang-btn-active-border: #e3a72e;
+  --drop-border: #8aa0c0;
+  --drop-dragover-border: #e3a72e;
+  --drop-dragover-bg: #fff8e6;
   --error-bg: #fde8e8;
   --error-fg: #8a1f1f;
-  --processing-bg: #eef4fd;
-  --processing-fg: #1f4a8a;
-  --footer-border: #eeeeee;
-  --footer-fg: #888888;
+  --processing-bg: #e6eefb;
+  --processing-fg: #1b3a73;
+  --footer-border: #d9e1ec;
+  --footer-fg: #6b7a93;
   --action-btn-bg: #ffffff;
-  --action-btn-fg: #222222;
-  --action-btn-border: #cccccc;
+  --action-btn-fg: #14213d;
+  --action-btn-border: #c3cfdf;
+  --focus: #3366ff;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) {
+    --bg: #0b1526;
+    --fg: #e8eef7;
+    --brand: #f2f5fa;
+    --muted: #9fb0cb;
+    --surface: #12213a;
+    --accent: #e3a72e;
+    --on-accent: #0b1526;
+    --border-muted: #22344f;
+    --lang-btn-bg: #12213a;
+    --lang-btn-border: #2c4366;
+    --lang-btn-active-bg: #2a2410;
+    --lang-btn-active-border: #e3a72e;
+    --drop-border: #3b5379;
+    --drop-dragover-border: #e3a72e;
+    --drop-dragover-bg: #1d1b12;
+    --error-bg: #3a1f1f;
+    --error-fg: #ff9d9d;
+    --processing-bg: #12213a;
+    --processing-fg: #9dc2ff;
+    --footer-border: #22344f;
+    --footer-fg: #7d8fae;
+    --action-btn-bg: #12213a;
+    --action-btn-fg: #e8eef7;
+    --action-btn-border: #2c4366;
+    --focus: #ffbf47;
+  }
+}
+
+:root.theme-dark {
+  --bg: #0b1526;
+  --fg: #e8eef7;
+  --brand: #f2f5fa;
+  --muted: #9fb0cb;
+  --surface: #12213a;
+  --accent: #e3a72e;
+  --on-accent: #0b1526;
+  --border-muted: #22344f;
+  --lang-btn-bg: #12213a;
+  --lang-btn-border: #2c4366;
+  --lang-btn-active-bg: #2a2410;
+  --lang-btn-active-border: #e3a72e;
+  --drop-border: #3b5379;
+  --drop-dragover-border: #e3a72e;
+  --drop-dragover-bg: #1d1b12;
+  --error-bg: #3a1f1f;
+  --error-fg: #ff9d9d;
+  --processing-bg: #12213a;
+  --processing-fg: #9dc2ff;
+  --footer-border: #22344f;
+  --footer-fg: #7d8fae;
+  --action-btn-bg: #12213a;
+  --action-btn-fg: #e8eef7;
+  --action-btn-border: #2c4366;
+  --focus: #ffbf47;
 }
 
 body {
@@ -30,43 +101,45 @@ body {
   color: var(--fg);
 }
 
+/* Header: centered brand, actions underneath */
 .nav {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 24px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  row-gap: 12px;
+  gap: 14px;
+  margin-bottom: 32px;
+  text-align: center;
 }
 
 .nav h1 {
-  font-size: inherit;
-  font-weight: inherit;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .brand-mark {
-  width: 1.3em;
-  height: 1.3em;
+  width: 72px;
+  height: 72px;
   flex-shrink: 0;
   color: var(--brand);
-}
-
-.lang-switch {
-  display: flex;
-  gap: 4px;
 }
 
 .header-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 12px;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 4px;
 }
 
 .kofi-badge {
@@ -83,7 +156,7 @@ body {
   font-size: 0.85rem;
   font-weight: 400;
   border: 1px solid var(--lang-btn-border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--lang-btn-bg);
   color: var(--action-btn-fg);
   cursor: pointer;
@@ -92,21 +165,47 @@ body {
 .lang-button.active {
   background: var(--lang-btn-active-bg);
   border-color: var(--lang-btn-active-border);
+  color: var(--fg);
   font-weight: 600;
 }
 
+/* Drop zone: solid card with dashed edge and upload icon */
 .drop-zone {
-  padding: 32px;
+  padding: 40px 24px;
   text-align: center;
-  border: 2px dashed var(--drop-border);
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1.5px dashed var(--drop-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.18);
   cursor: pointer;
   margin-bottom: 16px;
+}
+
+.dz-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--lang-btn-active-bg);
+  color: var(--fg);
+}
+
+.dz-text {
+  display: block;
 }
 
 .drop-zone.dragover {
   border-color: var(--drop-dragover-border);
   background: var(--drop-dragover-bg);
+}
+
+@media (hover: hover) {
+  .drop-zone:hover {
+    border-color: var(--drop-dragover-border);
+  }
 }
 
 .error {
@@ -124,18 +223,30 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid #3366ff;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
+#book-count {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Book list: cards with typographic cover and stat chips */
 #book-list {
   list-style: none;
   padding: 0;
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
 }
 
 #book-list li {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border-muted);
+  padding: 12px;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .book-row {
@@ -143,6 +254,67 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.book-struct {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.bk-cover {
+  width: 44px;
+  height: 56px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px 8px 8px 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.bk-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.bk-title {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.bk-author {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.bk-warn {
+  font-size: 0.78rem;
+  color: var(--error-fg);
+}
+
+.bk-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+}
+
+.chip {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--border-muted);
+  color: var(--fg);
 }
 
 .download-one-button {
@@ -155,9 +327,14 @@ body {
 
 #download-button {
   margin-top: 16px;
+  min-height: 44px;
   padding: 10px 20px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
 }
 
 #download-button:disabled {
@@ -165,11 +342,20 @@ body {
   opacity: 0.5;
 }
 
-.download-one-button,
-#download-button {
+.download-one-button {
   background: var(--action-btn-bg);
   color: var(--action-btn-fg);
   border: 1px solid var(--action-btn-border);
+}
+
+.download-one-button,
+#download-button,
+.drop-zone {
+  border-radius: var(--radius);
+}
+
+.drop-zone {
+  border-radius: 16px;
 }
 
 .site-footer {
@@ -183,80 +369,4 @@ body {
 
 .site-footer a {
   color: inherit;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16181c;
-    --fg: #e6e6e6;
-    --brand: #e6e6e6;
-    --border-muted: #333333;
-    --lang-btn-bg: #24272c;
-    --lang-btn-border: #444444;
-    --lang-btn-active-bg: #2a2f45;
-    --lang-btn-active-border: #6a7bd8;
-    --drop-border: #666666;
-    --drop-dragover-border: #44aa44;
-    --drop-dragover-bg: #10200f;
-    --error-bg: #3a1f1f;
-    --error-fg: #ff9d9d;
-    --processing-bg: #1c2b45;
-    --processing-fg: #9dc2ff;
-    --footer-border: #333333;
-    --footer-fg: #777777;
-    --action-btn-bg: #24272c;
-    --action-btn-fg: #e6e6e6;
-    --action-btn-border: #444444;
-  }
-}
-
-/*
- * Explicit overrides from the theme toggle, applied regardless of OS
- * preference. Written after the prefers-color-scheme block so they win
- * the cascade at equal specificity (:root vs :root — source order decides).
- */
-:root.theme-light {
-  --bg: #ffffff;
-  --fg: #222222;
-  --brand: #14213d;
-  --border-muted: #eeeeee;
-  --lang-btn-bg: #ffffff;
-  --lang-btn-border: #cccccc;
-  --lang-btn-active-bg: #eeeeff;
-  --lang-btn-active-border: #8888aa;
-  --drop-border: #888888;
-  --drop-dragover-border: #44aa44;
-  --drop-dragover-bg: #f3fff3;
-  --error-bg: #fde8e8;
-  --error-fg: #8a1f1f;
-  --processing-bg: #eef4fd;
-  --processing-fg: #1f4a8a;
-  --footer-border: #eeeeee;
-  --footer-fg: #888888;
-  --action-btn-bg: #ffffff;
-  --action-btn-fg: #222222;
-  --action-btn-border: #cccccc;
-}
-
-:root.theme-dark {
-  --bg: #16181c;
-  --fg: #e6e6e6;
-  --brand: #e6e6e6;
-  --border-muted: #333333;
-  --lang-btn-bg: #24272c;
-  --lang-btn-border: #444444;
-  --lang-btn-active-bg: #2a2f45;
-  --lang-btn-active-border: #6a7bd8;
-  --drop-border: #666666;
-  --drop-dragover-border: #44aa44;
-  --drop-dragover-bg: #10200f;
-  --error-bg: #3a1f1f;
-  --error-fg: #ff9d9d;
-  --processing-bg: #1c2b45;
-  --processing-fg: #9dc2ff;
-  --footer-border: #333333;
-  --footer-fg: #777777;
-  --action-btn-bg: #24272c;
-  --action-btn-fg: #e6e6e6;
-  --action-btn-border: #444444;
 }
